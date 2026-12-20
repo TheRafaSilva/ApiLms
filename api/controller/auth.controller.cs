@@ -10,5 +10,6 @@ public static class AuthRoutes
         var group = app.MapGroup("/auth");
 
         group.MapGet("/login", () => authService.getLogin());
+        group.MapPost("/user", async (CreateUserDTO user) => await authService.postUser(user));
     }
 }
